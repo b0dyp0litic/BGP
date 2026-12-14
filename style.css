@@ -1,0 +1,11 @@
+/* This removes the browser's default margins and scrollbars so the canvas fills the whole window: */
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: rgb(38, 6, 38);
+}
+/* Stops the small gap the browser leaves under the canvas: */
+canvas {
+  display: block;
+}
