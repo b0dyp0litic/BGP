@@ -10,7 +10,7 @@
 // there, it keeps talking to itself.
 //
 // sketch.js: the feed, translation, text on screen and glitch
-// audio.js: all the sound (Tone.js)
+// audio.js: all the sound (Tone.js)xs
 // distance.js: how close the viewer is (ml5 bodyPose)
 //
 
@@ -18,7 +18,7 @@
 // Screen: the glitch, canvas, about text and the controls that appear after the click:
 let bgpSocket,
   aboutText =
-    "the internet is made of tens of thousands of separate networks: internet providers, companies, universities. no one runs the whole thing. to stay connected, the networks constantly send each other short messages through a system called bgp (border gateway protocol). each message says either 'i can reach these addresses' or 'i can't reach them anymore.'\n\nthis piece shows those messages live, as they arrive at a collection point in new york run by ripe ncc, a european internet registry. each message is translated into a plain sentence where possible. many networks also attach coded notes to their messages, like where a route came from or who not to pass it on to. these are looked up in a public dictionary. notes that can't be translated stay as raw numbers.\n\nthe sound is built live from a recording of Philosopher Hugo De Garis speaking on our cybernetic future, cut into tiny fragments and layered with noise and a synthesizer.\n\na camera measures how close you're standing. the closer you come, the more the image and the sound break down.",
+    "the internet is made of tens of thousands of separate networks: internet providers, companies, universities. no one runs the whole thing. to stay connected, the networks constantly send each other short messages through a system called bgp (border gateway protocol). each message says either 'i can reach these addresses' or 'i can't reach them anymore.'\n\nthis piece shows those messages live, as they arrive at a collection point in new york run by ripe ncc, a european internet registry. each message is translated into a plain sentence where possible. many networks also attach coded notes to their messages, like where a route came from or who not to pass it on to. these are looked up in a public dictionary. notes that can't be translated stay as raw numbers.\n\nthe sound is built live from a recording of philosopher Hugo De Garis speaking on our cybernetic future, cut into tiny fragments and layered with noise and a synthesizer.\n\na camera measures how close you're standing. the closer you come, the more the image and the sound break down.",
   lastKept = 0,
   gap = 500,
   lastSpoke = {},
@@ -263,23 +263,35 @@ function parseMessage(msg) {
 function drawAbout() {
   background(38, 6, 38);
 
+  // Text box: the middle half of the screen, or almost the full width on narrow screens:
+  let boxX = width / 4;
+  let boxW = width / 2;
+  if (width < 900) {
+    boxX = 40;
+    boxW = width - 80;
+  }
+  let topY = height / 8;
+
   textAlign(LEFT, TOP);
 
   fill(83, 112, 145);
   textSize(38);
-  text("BGP", width / 4 + 100, height / 6);
+  text("BGP", boxX, topY);
 
-  fill(61, 41, 54);
-  textSize(15);
-  text(aboutText, width / 4, height / 4 + 40, width / 2);
+  // The body text starts a fixed distance under the title and shrinks a little on small screens:
+  fill(95, 70, 85);
+  textSize(constrain(width / 70, 12, 15));
+  text(aboutText, boxX, topY + 60, boxW);
 
+  // Pinned to the bottom right corner of the text box:
   fill(30, 26, 143);
   textSize(20);
+  textAlign(RIGHT, BOTTOM);
 
   if (loaded == true) {
-    text("click to continue . . . ", width / 4 + 400, height - 250);
+    text("click to continue . . . ", boxX + boxW, height - 40);
   } else {
-    text("loading . . . ", width / 4 + 400, height - 250);
+    text("loading . . . ", boxX + boxW, height - 40);
   }
 }
 
